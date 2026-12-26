@@ -11,10 +11,10 @@
 
 ## 🎯 Key Features
 
-- **Instance Segmentation**: Pixel-perfect damage localization with YOLOv8n-seg
+- **Instance Segmentation**: Damage localization with YOLOv8n-seg
 - **8 Damage Classes**: Broken part, Missing part, Dent, Scratch, Cracked, Corrosion, Paint chip, Flaking
 - **Severity Classification**: Automatic assessment (CRITICAL/SEVERE/MODERATE/MINOR)
-- **Production Ready**: FastAPI backend, Docker deployment, live demo
+- **Serving**: FastAPI backend, Docker image, live demo
 - **Fast Inference**: 57ms per image on CPU
 
 ## 🚀 Quick Start
@@ -67,6 +67,10 @@ curl -X POST "http://localhost:8000/predict" \
 | Inference Speed | 57ms (CPU) |
 | Model Size | 6.8 MB |
 | Parameters | 3.26M |
+
+> **This is a baseline, not a usable detector.** Overall mAP@0.5 is 13.1%, from a nano model trained for 50 epochs on 569 images. Large damage (missing or broken parts) is found far more often than small, thin damage (scratches, corrosion).
+>
+> Likely next steps: more data for the rare classes, a larger model and higher input resolution.
 
 ### Per-Class Performance
 
